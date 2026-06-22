@@ -1,6 +1,6 @@
 [package]
 name = "arc-eager"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 description = "Arc-eager transition-based dependency parser using the MaltParser feature template"
 license = "MIT"
