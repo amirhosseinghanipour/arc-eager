@@ -15,6 +15,10 @@ pub enum Error {
     /// Model (de)serialisation error.
     #[error("model serialisation error: {0}")]
     Json(#[from] serde_json::Error),
+    /// Hugging Face Hub download failed.
+    #[cfg(feature = "hf-hub")]
+    #[error("Hugging Face Hub error: {0}")]
+    Hub(String),
 }
 
 /// Convenience alias.

@@ -9,7 +9,11 @@ authors = ["Amirhossein Ghanipour <d3v1ll3n@gmail.com>"]
 keywords = ["nlp", "persian", "dependency-parsing", "conllu", "maltparser"]
 categories = ["text-processing", "science"]
 
+[features]
+hf-hub = ["dep:hf-hub"]
+
 [dependencies]
 thiserror = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+hf-hub = { version = "0.3", optional = true }

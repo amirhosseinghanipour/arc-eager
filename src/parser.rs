@@ -434,6 +434,28 @@ impl DependencyParser {
         Ok(ParseResult { words, heads, deprels })
     }
 
+    /// Downloads a model from the Hugging Face Hub and loads it.
+    ///
+    /// Requires the `hf-hub` feature.
+    ///
+    /// # Examples
+    ///
+    /// ```no_run
+    /// # #[cfg(feature = "hf-hub")]
+    /// # {
+    /// use arc_eager::DependencyParser;
+    /// let mut parser = DependencyParser::new();
+    /// parser.load_from_hub("roshan-research/hazm-dependency-parser", "dep.model").unwrap();
+    /// # }
+    /// ```
+    #[cfg(feature = "hf-hub")]
+    pub fn load_from_hub(&mut self, repo_id: &str, filename: &str) -> Result<()> {
+        use hf_hub::api::sync::Api;
+        let api = Api::new().map_err(|e| Error::Hub(e.to_string()))?;
+        let path = api.model(repo_id.to_string()).get(filename).map_err(|e| Error::Hub(e.to_string()))?;
+        self.load_model(path)
+    }
+
     /// Parses multiple sentences.
     pub fn parse_sents(&self, sents: &[Vec<ConlluToken>]) -> Result<Vec<ParseResult>> {
         sents.iter().map(|s| self.parse(s)).collect()
